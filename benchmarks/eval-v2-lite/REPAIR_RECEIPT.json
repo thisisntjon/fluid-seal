@@ -1,0 +1,23 @@
+{
+  "schema": "fluid-postbuild-repair-proof/v1",
+  "targets": [
+    {
+      "target": "T1_coldchain_py",
+      "runtime": "python",
+      "before_cards": "6/7",
+      "after_cards": "7/7",
+      "seeds_passed": "3/3",
+      "capsule_sha256": "fea0a912f65c559b0bb0d21f2b7a1eba528933481e6a6a3ba583299a0f528d4a",
+      "capsule_host_admitted": true
+    },
+    {
+      "target": "T5_airport_js",
+      "runtime": "javascript",
+      "before_cards": "6/7",
+      "after_cards": "7/7",
+      "seeds_passed": "3/3",
+      "capsule_sha256": "f6b7d24298dc1dd96ef50d01dd7af8c8d6c1385031c7692964011678ad38f330",
+      "capsule_host_admitted": true
+    }
+  ]
+}

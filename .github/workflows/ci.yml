@@ -23,6 +23,8 @@ jobs:
         run: pip install .
       - name: Run standalone test suite
         run: python -W error::ResourceWarning -m unittest discover -s tests -v
+      - name: Reproduce 7/7 benchmark harness self-test
+        run: python benchmarks/eval-v2-lite/verify_harness.py
       - name: Dogfood pinned knockout & black-box gates
         run: |
           PIN="$(fluid-seal oracle-hash)"

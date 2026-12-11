@@ -40,7 +40,16 @@ fluid-seal hook \
 
 # 5. Generate drop-in pre-commit, GitHub Actions, IDE Stop hook, and SKILL.md recipes
 fluid-seal init-recipes --dir ./recipes
+
+# 6. Reproduce the 7/7 external black-box harness self-test (including O(N^2) scaling catch)
+python benchmarks/eval-v2-lite/verify_harness.py
 ```
+
+## Same-Bytes Capsule Host (`fluid_seal.capsule`)
+`fluid_seal.capsule.CapsuleHost` ingests a single worker file into a host-owned read-only Content-Addressed Store (full 64-char SHA-256), verifies **those exact bytes** via `fluid_seal.blackbox` (`python -I` / `node --permission`), runs newly swapped capsules through a finite `PROBATION` window without overwriting `lkg_cap` (keeping `genesis_lkg_cap` permanently immutable), and triggers an instant 1-tick `rollback_lkg()` + SHA quarantine on any probation crash or timeout.
+
+## Empirical Benchmark (`benchmarks/eval-v2-lite/`)
+Full receipts (`RESULTS.md`, `grade_results.json`, `REPAIR_RECEIPT.json`) for our unprimed 3-arm black-box eval (`Arm A` `36/42` vs. `Arm A+` generic checklist `36/42` vs. `Arm B` `42/42`, honest Gate-1 pivot to post-build oracle, and `6/7 -> 7/7` 1-turn post-build repair across Python & Node.js).
 
 Interactive browser workbench & background: [simoneresearch.com/work/fluid-software/](https://simoneresearch.com/work/fluid-software/)
 

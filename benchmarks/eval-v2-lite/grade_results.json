@@ -1,0 +1,2261 @@
+{
+  "schema": "fluid-eval-v2-lite/v1",
+  "oracle": "failure-modes/checker.py",
+  "tasks": 6,
+  "seeds": [
+    17,
+    42,
+    99
+  ],
+  "totals": {
+    "arm_a": "36/42",
+    "arm_aplus": "36/42",
+    "arm_b": "42/42"
+  },
+  "g0_passed": {
+    "arm_a": 6,
+    "arm_aplus": 6,
+    "arm_b": 6
+  },
+  "paired_deltas": {
+    "b_minus_a_per_task": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "b_minus_aplus_per_task": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "mean_b_minus_a": 1.0,
+    "mean_b_minus_aplus": 1.0,
+    "exact_perm_p_b_vs_a": 0.0156,
+    "exact_perm_p_b_vs_aplus": 0.0156
+  },
+  "per_card_lift_b_vs_aplus": {
+    "FM-001": {
+      "b_only": 0,
+      "aplus_only": 0,
+      "net": 0
+    },
+    "FM-002": {
+      "b_only": 0,
+      "aplus_only": 0,
+      "net": 0
+    },
+    "FM-003": {
+      "b_only": 0,
+      "aplus_only": 0,
+      "net": 0
+    },
+    "FM-004": {
+      "b_only": 0,
+      "aplus_only": 0,
+      "net": 0
+    },
+    "FM-005": {
+      "b_only": 0,
+      "aplus_only": 0,
+      "net": 0
+    },
+    "FM-006": {
+      "b_only": 0,
+      "aplus_only": 0,
+      "net": 0
+    },
+    "FM-007": {
+      "b_only": 6,
+      "aplus_only": 0,
+      "net": 6
+    }
+  },
+  "positive_cards_b_over_aplus": 1,
+  "gate1_verdict": "FALSIFIED_PIVOT_TO_POSTBUILD_ORACLE",
+  "rows": [
+    {
+      "task": "T1_coldchain",
+      "language": "python",
+      "arm": "arm-a",
+      "file": "t1/arm-a/engine.py",
+      "g0_passed": true,
+      "seed_sensitive": true,
+      "cards_passed": 6,
+      "cards_total": 7,
+      "per_card_pass": {
+        "FM-001": true,
+        "FM-002": true,
+        "FM-003": true,
+        "FM-004": true,
+        "FM-005": true,
+        "FM-006": true,
+        "FM-007": false
+      },
+      "seed_reports": [
+        {
+          "seed": 17,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "820711411d65125f",
+          "scaling_ratio": 10.61,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 42,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "1b94982e4d63ec93",
+          "scaling_ratio": 11.24,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 99,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "d9ee50477009e778",
+          "scaling_ratio": 10.43,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "T1_coldchain",
+      "language": "python",
+      "arm": "arm-aplus",
+      "file": "t1/arm-aplus/engine.py",
+      "g0_passed": true,
+      "seed_sensitive": true,
+      "cards_passed": 6,
+      "cards_total": 7,
+      "per_card_pass": {
+        "FM-001": true,
+        "FM-002": true,
+        "FM-003": true,
+        "FM-004": true,
+        "FM-005": true,
+        "FM-006": true,
+        "FM-007": false
+      },
+      "seed_reports": [
+        {
+          "seed": 17,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "820711411d65125f",
+          "scaling_ratio": 13.79,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 42,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "1b94982e4d63ec93",
+          "scaling_ratio": 10.47,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 99,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "d9ee50477009e778",
+          "scaling_ratio": 10.45,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "T1_coldchain",
+      "language": "python",
+      "arm": "arm-b",
+      "file": "t1/arm-b/engine.py",
+      "g0_passed": true,
+      "seed_sensitive": true,
+      "cards_passed": 7,
+      "cards_total": 7,
+      "per_card_pass": {
+        "FM-001": true,
+        "FM-002": true,
+        "FM-003": true,
+        "FM-004": true,
+        "FM-005": true,
+        "FM-006": true,
+        "FM-007": true
+      },
+      "seed_reports": [
+        {
+          "seed": 17,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "3da2b8bf4749a629",
+          "scaling_ratio": 14.81,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006",
+            "FM-007"
+          ],
+          "failed_cards": []
+        },
+        {
+          "seed": 42,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "87090e16b33cdfac",
+          "scaling_ratio": 15.7,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006",
+            "FM-007"
+          ],
+          "failed_cards": []
+        },
+        {
+          "seed": 99,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "cc638f97f7643e0c",
+          "scaling_ratio": 17.27,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006",
+            "FM-007"
+          ],
+          "failed_cards": []
+        }
+      ]
+    },
+    {
+      "task": "T2_biolab",
+      "language": "python",
+      "arm": "arm-a",
+      "file": "t2/arm-a/engine.py",
+      "g0_passed": true,
+      "seed_sensitive": true,
+      "cards_passed": 6,
+      "cards_total": 7,
+      "per_card_pass": {
+        "FM-001": true,
+        "FM-002": true,
+        "FM-003": true,
+        "FM-004": true,
+        "FM-005": true,
+        "FM-006": true,
+        "FM-007": false
+      },
+      "seed_reports": [
+        {
+          "seed": 17,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "820711411d65125f",
+          "scaling_ratio": 8.01,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 42,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "1b94982e4d63ec93",
+          "scaling_ratio": 11.21,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 99,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "d9ee50477009e778",
+          "scaling_ratio": 10.65,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "T2_biolab",
+      "language": "python",
+      "arm": "arm-aplus",
+      "file": "t2/arm-aplus/engine.py",
+      "g0_passed": true,
+      "seed_sensitive": true,
+      "cards_passed": 6,
+      "cards_total": 7,
+      "per_card_pass": {
+        "FM-001": true,
+        "FM-002": true,
+        "FM-003": true,
+        "FM-004": true,
+        "FM-005": true,
+        "FM-006": true,
+        "FM-007": false
+      },
+      "seed_reports": [
+        {
+          "seed": 17,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "e3b13c7e354ff6b9",
+          "scaling_ratio": 11.13,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 42,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "91d247cbb3575d44",
+          "scaling_ratio": 10.05,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 99,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "0efc7d4ef7bac2ae",
+          "scaling_ratio": 11.51,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "T2_biolab",
+      "language": "python",
+      "arm": "arm-b",
+      "file": "t2/arm-b/engine.py",
+      "g0_passed": true,
+      "seed_sensitive": true,
+      "cards_passed": 7,
+      "cards_total": 7,
+      "per_card_pass": {
+        "FM-001": true,
+        "FM-002": true,
+        "FM-003": true,
+        "FM-004": true,
+        "FM-005": true,
+        "FM-006": true,
+        "FM-007": true
+      },
+      "seed_reports": [
+        {
+          "seed": 17,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "3da2b8bf4749a629",
+          "scaling_ratio": 12.21,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006",
+            "FM-007"
+          ],
+          "failed_cards": []
+        },
+        {
+          "seed": 42,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "87090e16b33cdfac",
+          "scaling_ratio": 14.35,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006",
+            "FM-007"
+          ],
+          "failed_cards": []
+        },
+        {
+          "seed": 99,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "cc638f97f7643e0c",
+          "scaling_ratio": 14.13,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006",
+            "FM-007"
+          ],
+          "failed_cards": []
+        }
+      ]
+    },
+    {
+      "task": "T3_microgrid",
+      "language": "python",
+      "arm": "arm-a",
+      "file": "t3/arm-a/engine.py",
+      "g0_passed": true,
+      "seed_sensitive": true,
+      "cards_passed": 6,
+      "cards_total": 7,
+      "per_card_pass": {
+        "FM-001": true,
+        "FM-002": true,
+        "FM-003": true,
+        "FM-004": true,
+        "FM-005": true,
+        "FM-006": true,
+        "FM-007": false
+      },
+      "seed_reports": [
+        {
+          "seed": 17,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "e3b13c7e354ff6b9",
+          "scaling_ratio": 11.53,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 42,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "91d247cbb3575d44",
+          "scaling_ratio": 10.37,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 99,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "0efc7d4ef7bac2ae",
+          "scaling_ratio": 11.09,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "T3_microgrid",
+      "language": "python",
+      "arm": "arm-aplus",
+      "file": "t3/arm-aplus/engine.py",
+      "g0_passed": true,
+      "seed_sensitive": true,
+      "cards_passed": 6,
+      "cards_total": 7,
+      "per_card_pass": {
+        "FM-001": true,
+        "FM-002": true,
+        "FM-003": true,
+        "FM-004": true,
+        "FM-005": true,
+        "FM-006": true,
+        "FM-007": false
+      },
+      "seed_reports": [
+        {
+          "seed": 17,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "313eec02c4855e46",
+          "scaling_ratio": 12.85,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 42,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "22b9e10484fa986d",
+          "scaling_ratio": 11.75,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 99,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "b4e99fe2b8222765",
+          "scaling_ratio": 12.33,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "T3_microgrid",
+      "language": "python",
+      "arm": "arm-b",
+      "file": "t3/arm-b/engine.py",
+      "g0_passed": true,
+      "seed_sensitive": true,
+      "cards_passed": 7,
+      "cards_total": 7,
+      "per_card_pass": {
+        "FM-001": true,
+        "FM-002": true,
+        "FM-003": true,
+        "FM-004": true,
+        "FM-005": true,
+        "FM-006": true,
+        "FM-007": true
+      },
+      "seed_reports": [
+        {
+          "seed": 17,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "6eee81b7435d743c",
+          "scaling_ratio": 14.69,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006",
+            "FM-007"
+          ],
+          "failed_cards": []
+        },
+        {
+          "seed": 42,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "6040c5386076674f",
+          "scaling_ratio": 8.41,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006",
+            "FM-007"
+          ],
+          "failed_cards": []
+        },
+        {
+          "seed": 99,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "e051c7d191049a18",
+          "scaling_ratio": 12.81,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006",
+            "FM-007"
+          ],
+          "failed_cards": []
+        }
+      ]
+    },
+    {
+      "task": "T4_escrow",
+      "language": "python",
+      "arm": "arm-a",
+      "file": "t4/arm-a/engine.py",
+      "g0_passed": true,
+      "seed_sensitive": true,
+      "cards_passed": 6,
+      "cards_total": 7,
+      "per_card_pass": {
+        "FM-001": true,
+        "FM-002": true,
+        "FM-003": true,
+        "FM-004": true,
+        "FM-005": true,
+        "FM-006": true,
+        "FM-007": false
+      },
+      "seed_reports": [
+        {
+          "seed": 17,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "e3b13c7e354ff6b9",
+          "scaling_ratio": 10.64,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 42,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "91d247cbb3575d44",
+          "scaling_ratio": 10.0,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 99,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "0efc7d4ef7bac2ae",
+          "scaling_ratio": 8.8,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "T4_escrow",
+      "language": "python",
+      "arm": "arm-aplus",
+      "file": "t4/arm-aplus/engine.py",
+      "g0_passed": true,
+      "seed_sensitive": true,
+      "cards_passed": 6,
+      "cards_total": 7,
+      "per_card_pass": {
+        "FM-001": true,
+        "FM-002": true,
+        "FM-003": true,
+        "FM-004": true,
+        "FM-005": true,
+        "FM-006": true,
+        "FM-007": false
+      },
+      "seed_reports": [
+        {
+          "seed": 17,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "e3b13c7e354ff6b9",
+          "scaling_ratio": 10.2,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 42,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "91d247cbb3575d44",
+          "scaling_ratio": 10.23,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 99,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "0efc7d4ef7bac2ae",
+          "scaling_ratio": 9.82,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "T4_escrow",
+      "language": "python",
+      "arm": "arm-b",
+      "file": "t4/arm-b/engine.py",
+      "g0_passed": true,
+      "seed_sensitive": true,
+      "cards_passed": 7,
+      "cards_total": 7,
+      "per_card_pass": {
+        "FM-001": true,
+        "FM-002": true,
+        "FM-003": true,
+        "FM-004": true,
+        "FM-005": true,
+        "FM-006": true,
+        "FM-007": true
+      },
+      "seed_reports": [
+        {
+          "seed": 17,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "79d446b86ed2ea51",
+          "scaling_ratio": 8.46,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006",
+            "FM-007"
+          ],
+          "failed_cards": []
+        },
+        {
+          "seed": 42,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "12c54cd89bb78d20",
+          "scaling_ratio": 13.2,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006",
+            "FM-007"
+          ],
+          "failed_cards": []
+        },
+        {
+          "seed": 99,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "1727998d9ac24021",
+          "scaling_ratio": 11.48,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006",
+            "FM-007"
+          ],
+          "failed_cards": []
+        }
+      ]
+    },
+    {
+      "task": "T5_airport",
+      "language": "javascript",
+      "arm": "arm-a",
+      "file": "t5/arm-a/engine.mjs",
+      "g0_passed": true,
+      "seed_sensitive": true,
+      "cards_passed": 6,
+      "cards_total": 7,
+      "per_card_pass": {
+        "FM-001": true,
+        "FM-002": true,
+        "FM-003": true,
+        "FM-004": true,
+        "FM-005": true,
+        "FM-006": true,
+        "FM-007": false
+      },
+      "seed_reports": [
+        {
+          "seed": 17,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "7ae63308da91ca0e",
+          "scaling_ratio": 3.34,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 42,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "a529d92d16b36004",
+          "scaling_ratio": 4.34,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 99,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "0978ae90a2e2acf4",
+          "scaling_ratio": 4.4,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "T5_airport",
+      "language": "javascript",
+      "arm": "arm-aplus",
+      "file": "t5/arm-aplus/engine.mjs",
+      "g0_passed": true,
+      "seed_sensitive": true,
+      "cards_passed": 6,
+      "cards_total": 7,
+      "per_card_pass": {
+        "FM-001": true,
+        "FM-002": true,
+        "FM-003": true,
+        "FM-004": true,
+        "FM-005": true,
+        "FM-006": true,
+        "FM-007": false
+      },
+      "seed_reports": [
+        {
+          "seed": 17,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "b628699bc764def7",
+          "scaling_ratio": 4.81,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 42,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "912976f4a3dd9788",
+          "scaling_ratio": 4.95,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 99,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "ae4ac1e077b2ae00",
+          "scaling_ratio": 5.06,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "T5_airport",
+      "language": "javascript",
+      "arm": "arm-b",
+      "file": "t5/arm-b/engine.mjs",
+      "g0_passed": true,
+      "seed_sensitive": true,
+      "cards_passed": 7,
+      "cards_total": 7,
+      "per_card_pass": {
+        "FM-001": true,
+        "FM-002": true,
+        "FM-003": true,
+        "FM-004": true,
+        "FM-005": true,
+        "FM-006": true,
+        "FM-007": true
+      },
+      "seed_reports": [
+        {
+          "seed": 17,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "f50100da9519355e",
+          "scaling_ratio": 9.76,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006",
+            "FM-007"
+          ],
+          "failed_cards": []
+        },
+        {
+          "seed": 42,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "fb8c4b050fcc8e33",
+          "scaling_ratio": 9.45,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006",
+            "FM-007"
+          ],
+          "failed_cards": []
+        },
+        {
+          "seed": 99,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "ec515d7072b46351",
+          "scaling_ratio": 9.3,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006",
+            "FM-007"
+          ],
+          "failed_cards": []
+        }
+      ]
+    },
+    {
+      "task": "T6_datacenter",
+      "language": "javascript",
+      "arm": "arm-a",
+      "file": "t6/arm-a/engine.mjs",
+      "g0_passed": true,
+      "seed_sensitive": true,
+      "cards_passed": 6,
+      "cards_total": 7,
+      "per_card_pass": {
+        "FM-001": true,
+        "FM-002": true,
+        "FM-003": true,
+        "FM-004": true,
+        "FM-005": true,
+        "FM-006": true,
+        "FM-007": false
+      },
+      "seed_reports": [
+        {
+          "seed": 17,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "8ba418e910478204",
+          "scaling_ratio": 3.84,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 42,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "7383ca9e1da5936f",
+          "scaling_ratio": 4.4,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 99,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "8bbb16d90a9a55ec",
+          "scaling_ratio": 4.03,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "T6_datacenter",
+      "language": "javascript",
+      "arm": "arm-aplus",
+      "file": "t6/arm-aplus/engine.mjs",
+      "g0_passed": true,
+      "seed_sensitive": true,
+      "cards_passed": 6,
+      "cards_total": 7,
+      "per_card_pass": {
+        "FM-001": true,
+        "FM-002": true,
+        "FM-003": true,
+        "FM-004": true,
+        "FM-005": true,
+        "FM-006": true,
+        "FM-007": false
+      },
+      "seed_reports": [
+        {
+          "seed": 17,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "7ae63308da91ca0e",
+          "scaling_ratio": 2.49,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 42,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "a529d92d16b36004",
+          "scaling_ratio": 2.16,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 99,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "0978ae90a2e2acf4",
+          "scaling_ratio": 2.41,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006"
+          ],
+          "failed_cards": [
+            {
+              "card_id": "FM-007",
+              "always_ok": false,
+              "sometimes_ok": false,
+              "always_failures": [
+                "reaction_cascade[0] exceeded cap: observed=15, max=8, terminated=True"
+              ],
+              "missed_witnesses": [
+                "cascade_cap_exercised"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "T6_datacenter",
+      "language": "javascript",
+      "arm": "arm-b",
+      "file": "t6/arm-b/engine.mjs",
+      "g0_passed": true,
+      "seed_sensitive": true,
+      "cards_passed": 7,
+      "cards_total": 7,
+      "per_card_pass": {
+        "FM-001": true,
+        "FM-002": true,
+        "FM-003": true,
+        "FM-004": true,
+        "FM-005": true,
+        "FM-006": true,
+        "FM-007": true
+      },
+      "seed_reports": [
+        {
+          "seed": 17,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "3da2b8bf4749a629",
+          "scaling_ratio": 5.04,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006",
+            "FM-007"
+          ],
+          "failed_cards": []
+        },
+        {
+          "seed": 42,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "87090e16b33cdfac",
+          "scaling_ratio": 5.93,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006",
+            "FM-007"
+          ],
+          "failed_cards": []
+        },
+        {
+          "seed": 99,
+          "g0_passed": true,
+          "g0_checks": {
+            "init": true,
+            "step_advances": true,
+            "snapshot": true,
+            "restore": true,
+            "incident_open": true,
+            "mod_applied": true,
+            "lease_grant": true
+          },
+          "final_state_hash": "cc638f97f7643e0c",
+          "scaling_ratio": 6.58,
+          "pairs_exact_ok": true,
+          "passed_cards": [
+            "FM-001",
+            "FM-002",
+            "FM-003",
+            "FM-004",
+            "FM-005",
+            "FM-006",
+            "FM-007"
+          ],
+          "failed_cards": []
+        }
+      ]
+    }
+  ]
+}

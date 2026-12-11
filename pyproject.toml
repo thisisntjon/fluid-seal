@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fluid-seal"
-version = "0.1.0"
+version = "0.2.0"
 description = "Zero-dependency, language-agnostic post-build behavioral holdout & knockout verification CLI."
 readme = "README.md"
 license = {text = "MIT"}
