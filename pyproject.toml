@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fluid-seal"
+version = "0.1.0"
+description = "Zero-dependency, language-agnostic post-build behavioral holdout & knockout verification CLI."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+  {name = "Jonathan Simone"}
+]
+keywords = ["verification", "testing", "mutation-testing", "simulation", "ai-agents", "holdout"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Testing",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://simoneresearch.com/work/fluid-software/"
+Repository = "https://github.com/thisisntjon/fluid-seal"
+Issues = "https://github.com/thisisntjon/fluid-seal/issues"
+
+[project.scripts]
+fluid-seal = "fluid_seal.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

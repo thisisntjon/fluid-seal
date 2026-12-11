@@ -1,0 +1,9 @@
+# Drop into .pre-commit-config.yaml (pin oracle SHA from `fluid-seal oracle-hash`)
+repos:
+  - repo: local
+    hooks:
+      - id: fluid-seal-holdout
+        name: fluid-seal post-build behavioral holdout gate
+        entry: fluid-seal hook --blackbox-cmd "python -I engine.py --serve" --lang python --pin-oracle 231402fe73319e73
+        language: system
+        pass_filenames: false

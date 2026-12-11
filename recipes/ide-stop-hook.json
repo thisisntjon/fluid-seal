@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "fluid-seal hook --blackbox-cmd \"python -I engine.py --serve\" --lang python --pin-oracle 231402fe73319e73 --receipt .fluid-seal-receipt.json"
+          }
+        ]
+      }
+    ]
+  }
+}

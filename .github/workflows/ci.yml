@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install fluid-seal (zero runtime deps)
+        run: pip install .
+      - name: Run standalone test suite
+        run: python -W error::ResourceWarning -m unittest discover -s tests -v
+      - name: Dogfood pinned knockout & black-box gates
+        run: |
+          PIN="$(fluid-seal oracle-hash)"
+          fluid-seal hook --adapter "python examples/python_emitter.py" --knockout --pin-oracle "$PIN"
+          fluid-seal hook --adapter "node examples/node_emitter.mjs" --knockout --pin-oracle "$PIN"
+          fluid-seal hook --blackbox-cmd "python -I examples/reference_worker.py --serve" --lang python --seeds 17,42,99 --pin-oracle "$PIN"
+          fluid-seal hook --blackbox-cmd "node --permission examples/reference_worker.mjs --serve" --lang javascript --seeds 17,42,99 --pin-oracle "$PIN"
