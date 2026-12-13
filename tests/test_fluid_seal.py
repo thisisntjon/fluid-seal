@@ -24,7 +24,10 @@ JS_REF_WORKER = PKG_DIR / "examples" / "reference_worker.mjs"
 
 def _run_cli(*args: str) -> subprocess.CompletedProcess[str]:
     env = dict(os.environ)
-    env["PYTHONPATH"] = str(SRC_DIR)
+    if not env.get("FLUID_SEAL_TEST_INSTALLED") and SRC_DIR.is_dir():
+        env["PYTHONPATH"] = str(SRC_DIR)
+    else:
+        env.pop("PYTHONPATH", None)
     return subprocess.run(
         [sys.executable, "-m", "fluid_seal", *args],
         capture_output=True,

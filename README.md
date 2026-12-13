@@ -45,8 +45,10 @@ fluid-seal init-recipes --dir ./recipes
 python benchmarks/eval-v2-lite/verify_harness.py
 ```
 
-## Same-Bytes Capsule Host (`fluid_seal.capsule`)
-`fluid_seal.capsule.CapsuleHost` ingests a single worker file into a host-owned read-only Content-Addressed Store (full 64-char SHA-256), verifies **those exact bytes** via `fluid_seal.blackbox` (`python -I` / `node --permission`), runs newly swapped capsules through a finite `PROBATION` window without overwriting `lkg_cap` (keeping `genesis_lkg_cap` permanently immutable), and triggers an instant 1-tick `rollback_lkg()` + SHA quarantine on any probation crash or timeout.
+## Same-Bytes Capsule Host (`fluid_seal.capsule`) & Differential Oracle (`fluid_seal.diff_oracle`)
+`fluid_seal.capsule.CapsuleHost` ingests a single worker file into a host-owned read-only Content-Addressed Store (full 64-char SHA-256), verifies **those exact bytes** via `fluid_seal.blackbox` (`python -I` / `node --permission`), runs newly swapped capsules through a finite `PROBATION` window without overwriting `lkg_cap` (keeping `genesis_lkg_cap` permanently immutable), enforces a monotonic `epoch` fence (`StaleEpochError` / `assert_epoch_authority` / `commit_external_state`) to refuse late stale-epoch mutations, and triggers an instant 1-tick `rollback_lkg()` + SHA quarantine on any probation crash or timeout.
+
+`fluid_seal.diff_oracle` provides zero-dependency lossless float/tuple differential parity checking (`evaluate_differential_parity`, `check_two_run_determinism`), a four-mode `StranglerRouter` (`auto`/`strict`/`off`/`shadow`), secret-stripping `safe_subprocess_env`, and dates-only `ssr-receipt-envelope/v1` builders (`build_ssr_envelope`).
 
 ## Empirical Benchmark (`benchmarks/eval-v2-lite/`)
 Full receipts (`RESULTS.md`, `grade_results.json`, `REPAIR_RECEIPT.json`) for our unprimed 3-arm black-box eval (`Arm A` `36/42` vs. `Arm A+` generic checklist `36/42` vs. `Arm B` `42/42`, honest Gate-1 pivot to post-build oracle, and `6/7 -> 7/7` 1-turn post-build repair across Python & Node.js).

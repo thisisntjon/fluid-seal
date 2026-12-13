@@ -68,6 +68,12 @@ class CapsuleRef:
     filename: str
 
 
+class StaleEpochError(RuntimeError):
+    """Raised when a stale caller/coroutine attempts a mutation after swap or rollback."""
+
+    code = "LATE_MUTATION_REFUSED"
+
+
 @dataclass
 class CapsuleSlot:
     name: str
@@ -82,6 +88,7 @@ class CapsuleSlot:
     proc: subprocess.Popen[str] | None = None
     quarantined_shas: set[str] = field(default_factory=set)
     fault_packets: list[dict[str, Any]] = field(default_factory=list)
+    late_mutations_refused: int = 0
 
 
 class CapsuleHost:
@@ -213,6 +220,32 @@ class CapsuleHost:
                 (self.host_tick, slot_name, epoch, kind, json.dumps(payload)),
             )
 
+    def assert_epoch_authority(self, slot_name: str, expected_epoch: int, op: str = "mutate") -> None:
+        """Monotonic epoch fence: reject stale-epoch mutations after swap or rollback."""
+        slot = self.slots[slot_name]
+        if int(expected_epoch) != slot.epoch:
+            slot.late_mutations_refused += 1
+            self._log_event(
+                slot_name,
+                slot.epoch,
+                "late_mutation_refused",
+                {"op": op, "expected_epoch": int(expected_epoch), "current_epoch": slot.epoch},
+            )
+            raise StaleEpochError(
+                f"Refused late {op!r} on slot {slot_name!r}: expected_epoch={expected_epoch} != current_epoch={slot.epoch}"
+            )
+
+    def commit_external_state(
+        self,
+        slot_name: str,
+        expected_epoch: int,
+        sim_tick: int,
+        summary: dict[str, Any],
+    ) -> int:
+        """Commit state snapshot only if caller holds the current monotonic epoch."""
+        self.assert_epoch_authority(slot_name, expected_epoch, op="commit_state")
+        return self._save_state(slot_name, int(sim_tick), summary)
+
     def _verify_same_bytes(self, cap: CapsuleRef, cards: list[str] | None = None, seed: int = 42) -> dict[str, Any]:
         if not self._verify_cas_integrity(cap):
             return {"admitted": False, "verdict": "CAS_TAMPER_DETECTED", "sha256": cap.sha256}
@@ -338,13 +371,17 @@ class CapsuleHost:
         self._log_event(slot_name, slot.epoch, "lkg_rollback", rec)
         return rec
 
-    def step_slot(self, slot_name: str, ticks: int = 1) -> dict[str, Any]:
-        self.host_tick += 1
+    def step_slot(self, slot_name: str, ticks: int = 1, expected_epoch: int | None = None) -> dict[str, Any]:
         slot = self.slots[slot_name]
+        if expected_epoch is not None:
+            self.assert_epoch_authority(slot_name, expected_epoch, op="step_slot")
+        call_epoch = slot.epoch
+        self.host_tick += 1
         if slot.status in ("HEALTHY", "PROBATION") and slot.proc is not None and slot.proc.poll() is None:
             try:
                 step_resp = self._rpc(slot.proc, {"op": "step", "ticks": int(ticks)})
                 summary = self._rpc(slot.proc, {"op": "state_summary"})
+                self.assert_epoch_authority(slot_name, call_epoch, op="step_commit")
                 sim_tick = int(step_resp.get("tick", summary.get("tick", 0)))
                 ver = self._save_state(slot_name, sim_tick, summary)
                 promoted = False

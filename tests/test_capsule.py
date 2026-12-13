@@ -10,9 +10,10 @@ import unittest
 from pathlib import Path
 
 PKG_DIR = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(PKG_DIR / "src"))
+if not os.environ.get("FLUID_SEAL_TEST_INSTALLED") and (PKG_DIR / "src").is_dir():
+    sys.path.insert(0, str(PKG_DIR / "src"))
 
-from fluid_seal.capsule import CapsuleHost  # noqa: E402
+from fluid_seal.capsule import CapsuleHost, StaleEpochError  # noqa: E402
 
 PY_GOOD = PKG_DIR / "examples" / "reference_worker.py"
 PY_BAD = PKG_DIR / "examples" / "broken_fm007_worker.py"
@@ -86,6 +87,50 @@ class CapsuleHostPublicTests(unittest.TestCase):
                 self.assertEqual(rb["status"], "HEALTHY")
                 self.assertEqual(rb["sha256"], cap.sha256)
                 self.assertEqual(host.admit_and_hotswap("sim", cand)["verdict"], "QUARANTINED_CAPSULE")
+            finally:
+                host.close()
+
+    def test_monotonic_epoch_fence_refuses_stale_mutations(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            host = CapsuleHost(td_p / "host.sqlite3", td_p / "cas")
+            try:
+                cap = host.ingest_capsule(PY_GOOD, "python")
+                self.assertTrue(host.register_slot("sim", cap, verify=False)["registered"])
+                ep1 = host.slots["sim"].epoch
+                self.assertEqual(ep1, 1)
+
+                # Valid epoch commit succeeds
+                v_ok = host.commit_external_state("sim", expected_epoch=ep1, sim_tick=1, summary={"tick": 1, "actors": []})
+                self.assertGreaterEqual(v_ok, 2)
+
+                # Advance epoch via rollback
+                rb = host.rollback_lkg("sim", reason="epoch_fence_test")
+                ep2 = rb["new_epoch"]
+                self.assertEqual(ep2, 2)
+
+                # Stale epoch commit & step MUST raise StaleEpochError and NOT mutate state
+                with self.assertRaises(StaleEpochError):
+                    host.commit_external_state("sim", expected_epoch=ep1, sim_tick=99, summary={"tick": 99})
+                with self.assertRaises(StaleEpochError):
+                    host.step_slot("sim", ticks=1, expected_epoch=ep1)
+
+                self.assertEqual(host.slots["sim"].late_mutations_refused, 2)
+                summary, tick, ver = host.read_state("sim")
+                self.assertEqual(tick, 1)
+                self.assertEqual(ver, v_ok)
+                self.assertEqual(summary.get("tick"), 1)
+
+                # Current epoch step succeeds cleanly
+                ok_step = host.step_slot("sim", ticks=1, expected_epoch=ep2)
+                self.assertEqual(ok_step["epoch"], ep2)
+                self.assertTrue(ok_step["lights_on"])
+
+                # Verify audit trail recorded both refusals
+                rows = host.conn.execute(
+                    "SELECT COUNT(*) FROM event_log WHERE slot = 'sim' AND kind = 'late_mutation_refused'"
+                ).fetchone()
+                self.assertEqual(rows[0], 2)
             finally:
                 host.close()
 
