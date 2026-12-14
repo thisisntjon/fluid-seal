@@ -94,13 +94,15 @@ def verify_and_build_receipt(
     sim_module: Path,
     *,
     subject_name: str = "simoneresearch.com/sim/hearsay/sim.mjs",
-    subject_rev: str = "public-live",
+    subject_rev: str | None = None,
     seeds: list[int] | None = None,
 ) -> tuple[int, dict[str, Any]]:
     seed_list = list(PARITY_SEEDS) if seeds is None else list(seeds)
     pin = oracle.oracle_sha256()
     baseline_trace = run_probe(sim_module, seed_list, mutant=None)
     meta = baseline_trace.get("meta", {})
+    sim_sha = str(meta.get("sim_sha256", ""))
+    eff_rev = subject_rev if subject_rev else (f"sha256:{sim_sha[:16]}" if sim_sha else "public-live")
 
     seeds_csv = ",".join(str(s) for s in seed_list)
     adapter_cmd = f'"{sys.executable}" "{Path(__file__).resolve()}" --sim-module "{sim_module.resolve()}" --seeds {seeds_csv}'
@@ -118,7 +120,7 @@ def verify_and_build_receipt(
         tool="fluid-seal",
         oracle_sha256=pin,
         subject_name=subject_name,
-        subject_rev=subject_rev,
+        subject_rev=eff_rev,
         verdict="PASS" if passed else "FAIL",
         extra={
             "target_sim_sha256": meta.get("sim_sha256"),
@@ -153,7 +155,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     ap.add_argument("--verify", action="store_true", help="Run pinned fluid-seal hook + knockouts and emit envelope receipt")
     ap.add_argument("--subject-name", default="simoneresearch.com/sim/hearsay/sim.mjs")
-    ap.add_argument("--subject-rev", default="public-live")
+    ap.add_argument("--subject-rev", default=None, help="Subject revision tag (defaults to sha256:<16> of sim-module)")
     ap.add_argument("--receipt", default=None, help="Optional output path for JSON receipt")
     args = ap.parse_args(argv)
 

@@ -1,4 +1,4 @@
-"""Warehouse Drone Fleet Simulator — 100% public MIT example for `fluid-seal`.
+"""Warehouse Drone Fleet Simulator - 100% public MIT example for `fluid-seal`.
 
 Demonstrates three real-world behavioral regressions that ordinary green unit tests
 routinely miss, and how `fluid-seal` catches all three deterministically:
