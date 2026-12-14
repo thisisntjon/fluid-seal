@@ -4,9 +4,12 @@ Proves multi-consumer portability of `fluid-seal` against a second open SSR simu
 
 ## What It Verifies (Tamper-Pinned + Knockouts)
 - **`FM-001` (Non-vacuous execution):** Plays scripted 3-day games across all 24 official parity seeds (including edge 32-bit seeds `0`, `-1`, `2^31-1`, `2^32-1`, `5000000000`) and verifies non-empty event streams and state deltas.
-- **`FM-002` (Deterministic replay equivalence):** Replays every seed independently in Node.js under `safe_subprocess_env()` and verifies bit-exact SHA-256 parity across `witch`, `weather`, `events`, `lies`, `threats`, and `reveal.share`, plus distinct digests across distinct seeds.
-- **`FM-004` (Epistemic isolation):** Checks every spoken villager claim across all nights via `Verifier.check()` over real witnessed and unwitnessed secret hexes (`0` omniscient truth leaks).
-- **Knockouts (`3/3` killed):** Proves `fm001_inert_loop`, `fm002_drop_prng_on_save`, and `fm004_omniscient_leak` flip `PASS -> FAIL`.
+- **`FM-002` (Real save/reload checkpoint determinism):** Runs Day 0 -> Day 1, serializes the live `Game`, `World`, `_asked` Map, and all four `Rng` states to UTF-8 JSON, restores a completely fresh instance, instruments the restored `Rng.next_u32()` streams to count actual observed post-reload PRNG steps, and verifies bit-exact continuation parity through Day 2 + `accuse()` (plus an independent fresh-run replay cross-check and distinct-seed check).
+- **`FM-004` + fail-closed `epistemic_leaks == 0` gate:** Reads direct-observation belief entries (`hops === 0`) from `world.ledgers` over real witnessed and unwitnessed secret hexes, verifies every spoken claim across every villager (including actor and witness speakers) through `Verifier.check()`, and fails closed if any claim fails verification.
+- **Knockouts (`3/3` killed):**
+  - `fm001_inert_loop`: skips execution (`0` ticks / empty state hash).
+  - `fm002_drop_prng_on_save`: drops the 4 saved `Rng` states during JSON checkpoint restore so post-reload continuation diverges.
+  - `fm004_omniscient_leak`: corrupts a non-witness villager's `world.ledgers` with a fabricated direct sighting (`hops: 0`) and injects an unverified spoken claim caught by both `world.ledgers` and `Verifier.check()`.
 
 ## Run Against Public Hearsay (`sim.mjs`)
 

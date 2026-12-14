@@ -1,4 +1,4 @@
-"""Read-only `fluid-seal` determinism & epistemic wrapper for Hearsay (`sim.mjs`).
+"""Read-only `fluid-seal` save/reload determinism & epistemic wrapper for Hearsay (`sim.mjs`).
 
 Demonstrates multi-consumer portability of `fluid-seal` on a second open SSR
 simulation without modifying or vendoring the target simulation:
@@ -6,10 +6,13 @@ simulation without modifying or vendoring the target simulation:
     under `fluid_seal.diff_oracle.safe_subprocess_env()`.
   - Emits an authentic `fluid-trace/v1` trace covering:
       * FM-001: Non-vacuous multi-day execution across all parity seeds.
-      * FM-002: Bit-exact two-run replay determinism across 24 edge seeds
-                (including 0, -1, 2^31-1, 2^32-1, >2^32).
-      * FM-004: Epistemic isolation over real witnessed/unwitnessed secret hexes
-                and `Verifier.check()` spoken-claim verification.
+      * FM-002: Genuine mid-game JSON checkpoint serialize -> restore -> continue
+                round-trip (Day 0 -> Day 1 checkpoint -> Day 2 + accuse) with
+                actual instrumented `Rng.next_u32()` post-reload step counts, plus
+                an independent fresh-run replay cross-check across 24 edge seeds.
+      * FM-004: Direct observed belief checks from `world.ledgers` (`hops === 0`)
+                plus fail-closed `Verifier.check()` enforcement across every
+                villager (including actor and witness speakers).
   - Supports `--knockout` mutants (`fm001_inert_loop`, `fm002_drop_prng_on_save`,
     `fm004_omniscient_leak`) and emits a dates-only `ssr-receipt-envelope/v1` receipt.
 
@@ -113,8 +116,28 @@ def verify_and_build_receipt(
         knockout=True,
     )
 
-    distinct_ok = meta.get("distinct_seed_digests", 0) >= min(2, len(seed_list))
-    passed = rc == 0 and hook_report.get("verdict") == "PASS" and distinct_ok
+    # Explicit fail-closed gates covering both oracle hook AND observed target invariants (F1 + F2)
+    gate_failures: list[str] = []
+    if rc != 0 or hook_report.get("verdict") != "PASS":
+        gate_failures.append(f"fluid_seal_hook_failed:{hook_report.get('verdict')}")
+    if int(meta.get("epistemic_leaks", -1)) != 0:
+        gate_failures.append(f"epistemic_leaks_nonzero:{meta.get('epistemic_leaks')}")
+    if int(meta.get("claims_verified", 0)) <= 0:
+        gate_failures.append("no_claims_verified")
+    if int(meta.get("save_reload_exact_matches", 0)) != len(seed_list):
+        gate_failures.append(
+            f"save_reload_mismatch:{meta.get('save_reload_exact_matches')}/{len(seed_list)}"
+        )
+    if int(meta.get("fresh_replay_exact_matches", 0)) != len(seed_list):
+        gate_failures.append(
+            f"fresh_replay_mismatch:{meta.get('fresh_replay_exact_matches')}/{len(seed_list)}"
+        )
+    if int(meta.get("observed_prng_steps_after_reload", 0)) <= 0:
+        gate_failures.append("no_observed_prng_steps_after_reload")
+    if int(meta.get("distinct_seed_digests", 0)) < min(2, len(seed_list)):
+        gate_failures.append("insufficient_distinct_seed_digests")
+
+    passed = len(gate_failures) == 0
 
     envelope = build_ssr_envelope(
         tool="fluid-seal",
@@ -127,13 +150,19 @@ def verify_and_build_receipt(
             "cards_checked": CARDS,
             "seeds_tested": meta.get("seeds_tested"),
             "distinct_seed_digests": meta.get("distinct_seed_digests"),
+            "save_reload_exact_matches": meta.get("save_reload_exact_matches"),
+            "fresh_replay_exact_matches": meta.get("fresh_replay_exact_matches"),
+            "checkpoint_bytes_total": meta.get("checkpoint_bytes_total"),
+            "observed_prng_steps_after_reload": meta.get("observed_prng_steps_after_reload"),
             "combined_replay_sha256": meta.get("combined_replay_sha256"),
             "claims_verified": meta.get("claims_verified"),
             "epistemic_leaks": meta.get("epistemic_leaks"),
+            "direct_witness_ledger_hits": meta.get("direct_witness_ledger_hits"),
             "unwitnessed_hexes": meta.get("unwitnessed_hexes"),
             "witnessed_hexes": meta.get("witnessed_hexes"),
             "knockouts_killed": hook_report.get("result", {}).get("knockouts_killed"),
             "baseline_trace_sha256": hook_report.get("result", {}).get("baseline_trace_sha256"),
+            "gate_failures": gate_failures,
             "sample_seed_digests": {
                 str(k): meta.get("per_seed_digests", {}).get(str(k))
                 for k in seed_list[:5]
