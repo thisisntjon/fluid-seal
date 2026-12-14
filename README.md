@@ -41,7 +41,16 @@ fluid-seal hook \
 # 5. Generate drop-in pre-commit, GitHub Actions, IDE Stop hook, and SKILL.md recipes
 fluid-seal init-recipes --dir ./recipes
 
-# 6. Reproduce the 7/7 external black-box harness self-test (including O(N^2) scaling catch)
+# 6. Run the 1-command runnable demo (green unit tests vs 3 caught regressions + fixed PASS)
+python examples/spatial-drift-demo/run_demo.py
+
+# 7. Run the read-only Hearsay determinism & epistemic isolation wrapper (offline stub or public sim.mjs)
+python examples/hearsay-determinism-wrapper/hearsay_seal_adapter.py \
+  --sim-module examples/hearsay-determinism-wrapper/sample_stub_sim.mjs \
+  --seeds 1,2,42 \
+  --verify
+
+# 8. Reproduce the 7/7 external black-box harness self-test (including O(N^2) scaling catch)
 python benchmarks/eval-v2-lite/verify_harness.py
 ```
 

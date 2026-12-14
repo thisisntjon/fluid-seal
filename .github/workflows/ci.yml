@@ -23,6 +23,13 @@ jobs:
         run: pip install .
       - name: Run standalone test suite
         run: python -W error::ResourceWarning -m unittest discover -s tests -v
+      - name: Run one-command spatial-drift demo & offline Hearsay wrapper
+        run: |
+          python examples/spatial-drift-demo/run_demo.py
+          python examples/hearsay-determinism-wrapper/hearsay_seal_adapter.py \
+            --sim-module examples/hearsay-determinism-wrapper/sample_stub_sim.mjs \
+            --seeds 1,2,42 \
+            --verify
       - name: Reproduce 7/7 benchmark harness self-test
         run: python benchmarks/eval-v2-lite/verify_harness.py
       - name: Dogfood pinned knockout & black-box gates

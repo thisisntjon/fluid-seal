@@ -1,0 +1,33 @@
+{
+  "envelope_schema": "ssr-receipt-envelope/v1",
+  "tool": "fluid-seal",
+  "oracle_sha256": "231402fe73319e73447a9ebb195acc5c981b5eb97d1f7db350a299dae22c941d",
+  "subject": {
+    "name": "simoneresearch.com/sim/hearsay/sim.mjs",
+    "rev": "sha256:aae2ab5589a5f12a"
+  },
+  "verified_date": "2026-12-14",
+  "verdict": "PASS",
+  "target_sim_sha256": "aae2ab5589a5f12a79e34b49a2ac9a7b3e636d9f345401e51e5f1a9aed0bb4d3",
+  "cards_checked": [
+    "FM-001",
+    "FM-002",
+    "FM-004"
+  ],
+  "seeds_tested": 24,
+  "distinct_seed_digests": 23,
+  "combined_replay_sha256": "49d47f9e926913d9cc34f0f29fd6bba286a203a3031cd957916d8340f0d6ac3f",
+  "claims_verified": 2727,
+  "epistemic_leaks": 0,
+  "unwitnessed_hexes": 15,
+  "witnessed_hexes": 57,
+  "knockouts_killed": "3/3",
+  "baseline_trace_sha256": "1a494d85717799e0",
+  "sample_seed_digests": {
+    "0": "68881d1730b3e728e76ad154f08e3c6df754af939c52143f38bf7cc7bb9bfa68",
+    "1": "093b190dfc2f9a0700d71ccdcdff31110f79da7fa5cc2d96ea47986bfe8b5569",
+    "2": "e7e06938d6b1d6d7264442503f01a9fa4031f5570a39ec111dfe1f779b46b09f",
+    "3": "2711d3191b610e2b28675eaf8d1f9254b797757c3b6b6f7be883c2810667dbe3",
+    "5": "d8f7aa9c0096be0511f88b04acabfbbb14fd3870458b54e4ea928c225f31e626"
+  }
+}
