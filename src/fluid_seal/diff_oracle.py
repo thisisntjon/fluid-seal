@@ -88,7 +88,7 @@ def summarize_large_output(val: Any, array_limit: int = 128) -> Any:
     if (
         isinstance(val, list)
         and len(val) > array_limit
-        and all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in val[:16])
+        and all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in val)
     ):
         n = len(val)
         floats = [float(x) for x in val]
@@ -285,6 +285,7 @@ class StranglerRouter:
         self.accel_hits = 0
         self.fallbacks = 0
         self.shadow_mismatches = 0
+        self.shadow_errors = 0
 
     @property
     def mode(self) -> str:
@@ -309,12 +310,15 @@ class StranglerRouter:
             "total_calls": self.total_calls,
             "fallback_rate_pct": self.fallback_rate_pct,
             "shadow_mismatches": self.shadow_mismatches,
+            "shadow_errors": self.shadow_errors,
         }
 
     def reset_stats(self) -> None:
         self.accel_hits = 0
         self.fallbacks = 0
         self.shadow_mismatches = 0
+        self.shadow_errors = 0
+        self.shadow_errors = 0
 
     def __call__(self, *args: Any, **kwargs: Any) -> Any:
         m = self.mode
@@ -336,6 +340,8 @@ class StranglerRouter:
                 self.accel_hits += 1
             except FallbackRequested:
                 self.fallbacks += 1
+            except Exception:  # noqa: BLE001
+                self.shadow_errors += 1
             return orig_out
         try:
             out = self.accelerated(*args, **kwargs)

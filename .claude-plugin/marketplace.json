@@ -1,0 +1,15 @@
+{
+  "name": "fluid-seal",
+  "owner": {
+    "name": "Jonathan Simone",
+    "url": "https://simoneresearch.com"
+  },
+  "plugins": [
+    {
+      "name": "fluid-seal",
+      "version": "0.3.1",
+      "source": "./",
+      "description": "Tamper-pinned external post-build holdout verifier and Claude Code Stop hook for catching green-test behavioral regressions."
+    }
+  ]
+}

@@ -23,8 +23,9 @@ jobs:
         run: pip install .
       - name: Run standalone test suite
         run: python -W error::ResourceWarning -m unittest discover -s tests -v
-      - name: Run one-command spatial-drift demo & offline Hearsay wrapper
+      - name: Run built-in zero-clone demo & offline Hearsay wrapper
         run: |
+          fluid-seal demo
           python examples/spatial-drift-demo/run_demo.py
           python examples/hearsay-determinism-wrapper/hearsay_seal_adapter.py \
             --sim-module examples/hearsay-determinism-wrapper/sample_stub_sim.mjs \
@@ -35,7 +36,8 @@ jobs:
       - name: Dogfood pinned knockout & black-box gates
         run: |
           PIN="$(fluid-seal oracle-hash)"
-          fluid-seal hook --adapter "python examples/python_emitter.py" --knockout --pin-oracle "$PIN"
-          fluid-seal hook --adapter "node examples/node_emitter.mjs" --knockout --pin-oracle "$PIN"
-          fluid-seal hook --blackbox-cmd "python -I examples/reference_worker.py --serve" --lang python --seeds 17,42,99 --pin-oracle "$PIN"
-          fluid-seal hook --blackbox-cmd "node --permission examples/reference_worker.mjs --serve" --lang javascript --seeds 17,42,99 --pin-oracle "$PIN"
+          TCB="$(fluid-seal tcb-hash)"
+          fluid-seal hook --adapter "python examples/python_emitter.py" --knockout --pin-oracle "$PIN" --pin-tcb "$TCB"
+          fluid-seal hook --adapter "node examples/node_emitter.mjs" --knockout --pin-oracle "$PIN" --pin-tcb "$TCB"
+          fluid-seal hook --blackbox-cmd "python -I examples/reference_worker.py --serve" --lang python --seeds 17,42,99 --pin-oracle "$PIN" --pin-tcb "$TCB"
+          fluid-seal hook --blackbox-cmd "node --permission examples/reference_worker.mjs --serve" --lang javascript --seeds 17,42,99 --pin-oracle "$PIN" --pin-tcb "$TCB"

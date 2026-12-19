@@ -1,9 +1,9 @@
-# Drop into .pre-commit-config.yaml (pin oracle SHA from `fluid-seal oracle-hash`)
+# Drop into .pre-commit-config.yaml (pin full TCB SHA from `fluid-seal tcb-hash`)
 repos:
   - repo: local
     hooks:
       - id: fluid-seal-holdout
         name: fluid-seal post-build behavioral holdout gate
-        entry: fluid-seal hook --blackbox-cmd "python -I engine.py --serve" --lang python --pin-oracle 231402fe73319e73
+        entry: fluid-seal hook --blackbox-cmd "python -I engine.py --serve" --lang python --pin-oracle 231402fe73319e73 --pin-tcb dd9972468db3cb63b6999786b69a13fb7c4c84bfc800f9a1cb71ccb53c6f2b3c
         language: system
         pass_filenames: false

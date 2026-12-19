@@ -1,0 +1,19 @@
+{
+  "name": "fluid-seal",
+  "version": "0.3.1",
+  "description": "Tamper-pinned external post-build behavioral oracle and Stop hook that catches AI coding agent test theater.",
+  "author": {
+    "name": "Jonathan Simone",
+    "url": "https://simoneresearch.com"
+  },
+  "repository": "https://github.com/thisisntjon/fluid-seal",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "stop-hook",
+    "verification",
+    "testing",
+    "mutation-testing",
+    "deterministic-simulation"
+  ]
+}

@@ -8,15 +8,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install fluid-seal
-        run: pip install git+https://github.com/thisisntjon/fluid-seal.git
-      - name: Run pinned black-box holdout gate
+      - name: Install pinned fluid-seal
+        run: pip install "fluid-seal==0.3.1"
+      - name: Run tamper-pinned black-box holdout gate
         run: |
           fluid-seal hook \
             --blackbox-cmd "python -I engine.py --serve" \
             --lang python \
             --seeds 17,42,99 \
             --pin-oracle 231402fe73319e73 \
+            --pin-tcb dd9972468db3cb63b6999786b69a13fb7c4c84bfc800f9a1cb71ccb53c6f2b3c \
             --receipt fluid-seal-receipt.json
       - uses: actions/upload-artifact@v4
         if: always()
