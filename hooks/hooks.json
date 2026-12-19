@@ -1,0 +1,15 @@
+{
+  "description": "Claude Code Stop hook using fluid-seal (--protocol claude-stop: exit 2 blocks on failure, stop_hook_active prevents infinite loops). Replace the built-in demo adapter with your project's --adapter or --blackbox-cmd and pin `fluid-seal tcb-hash`.",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "fluid-seal hook --protocol claude-stop --adapter \"python -m fluid_seal._demo.seal_adapter --bug none\" --cards FM-001 FM-002 FM-006 --knockout --pin-oracle 231402fe73319e73447a9ebb195acc5c981b5eb97d1f7db350a299dae22c941d --pin-tcb dd9972468db3cb63b6999786b69a13fb7c4c84bfc800f9a1cb71ccb53c6f2b3c"
+          }
+        ]
+      }
+    ]
+  }
+}

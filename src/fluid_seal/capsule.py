@@ -24,7 +24,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from fluid_seal import blackbox, oracle
+from fluid_seal import blackbox, hook, oracle
 
 NODE_EXE = shutil.which("node")
 ALL_CARDS = sorted(oracle.ORACLES.keys())
@@ -261,6 +261,8 @@ class CapsuleHost:
             "verdict": "ADMITTED" if admitted else "ADMISSION_REJECTED",
             "sha256": cap.sha256,
             "runtime": cap.runtime,
+            "oracle_sha256": oracle.oracle_sha256(),
+            "tcb_sha256": hook.tcb_sha256(),
             "required_seals": required,
             "missing_seals": missing,
             "scaling_ratio": probe["scaling_ratio"],

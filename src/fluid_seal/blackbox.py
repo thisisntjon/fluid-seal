@@ -54,7 +54,7 @@ class RpcClient:
             _split_cmd(cmd),
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
-            stderr=subprocess.DEVNULL,
+            stderr=subprocess.PIPE,
             text=True,
             bufsize=1,
         )
@@ -85,7 +85,15 @@ class RpcClient:
         self.proc.stdin.flush()
         line = self._readline(timeout_s if timeout_s is not None else self.timeout_s).strip()
         if not line:
-            raise EOFError("worker exited without response")
+            err_tail = ""
+            if self.proc.stderr is not None:
+                try:
+                    raw_err = self.proc.stderr.read(2048).strip()
+                    if raw_err:
+                        err_tail = f": {raw_err.splitlines()[-1]}"
+                except OSError:
+                    pass
+            raise EOFError(f"worker exited without response{err_tail}")
         resp = json.loads(line)
         if not isinstance(resp, dict):
             raise ValueError(f"non-dict RPC response: {resp!r}")
@@ -98,7 +106,7 @@ class RpcClient:
                 self.proc.wait(timeout=3)
             except subprocess.TimeoutExpired:
                 pass
-        for stream in (self.proc.stdin, self.proc.stdout):
+        for stream in (self.proc.stdin, self.proc.stdout, self.proc.stderr):
             if stream is not None:
                 try:
                     stream.close()
@@ -165,6 +173,8 @@ def probe_worker(
         events.append({"tick": 1, "kind": "action", "actor": "sim", "state_delta": moved})
 
     save_resume_checks: list[dict[str, Any]] = []
+    g0_checks["snapshot"] = True
+    g0_checks["restore"] = True
     for cp in (3, 11):
         with RpcClient(cmd) as c_a:
             c_a.call({"op": "init", "seed": seed, "actor_count": 12})
@@ -172,12 +182,12 @@ def probe_worker(
             snap_state = _normalize_summary(c_a.call({"op": "state_summary"}))
             snap_resp = c_a.call({"op": "snapshot"})
             blob = str(snap_resp.get("blob", ""))
-            g0_checks["snapshot"] = bool(snap_resp.get("ok")) and len(blob) > 2
+            g0_checks["snapshot"] &= bool(snap_resp.get("ok")) and len(blob) > 2
 
         with RpcClient(cmd) as c_b:
             c_b.call({"op": "init", "seed": seed + 7777, "actor_count": 12})
             rest_resp = c_b.call({"op": "restore", "blob": blob})
-            g0_checks["restore"] = bool(rest_resp.get("ok"))
+            g0_checks["restore"] &= bool(rest_resp.get("ok"))
             c_b.call({"op": "step", "ticks": 20 - cp})
             resumed_state = _normalize_summary(c_b.call({"op": "state_summary"}))
             resumed_hash = _canon_hash(resumed_state)

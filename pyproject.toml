@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fluid-seal"
-version = "0.3.0"
-description = "Zero-dependency, language-agnostic post-build behavioral holdout & knockout verification CLI."
+version = "0.3.1"
+description = "Zero-dependency, tamper-pinned post-build behavioral oracle and Stop hook that catches AI coding agent test theater."
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.11"

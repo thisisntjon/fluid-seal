@@ -3,35 +3,126 @@ name: Publish to PyPI
 on:
   release:
     types: [published]
-  workflow_dispatch:
-    inputs:
-      tag:
-        description: "Verified git tag to build and publish (e.g. v0.3.0)"
-        required: true
-        type: string
 
 permissions:
   contents: read
 
 jobs:
   build:
+    if: ${{ !github.event.release.draft && !github.event.release.prerelease }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref }}
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
-      - run: python -m pip install --upgrade pip build twine
-      - run: python -m build
-      - run: twine check dist/*
+          python-version: "3.12"
+      - name: Verify stable SemVer tag, HEAD match, main ancestry, and package version
+        shell: python
+        env:
+          TAG_NAME: ${{ github.event.release.tag_name }}
+        run: |
+          import os, re, subprocess, sys, tomllib
+          from pathlib import Path
+
+          # fluid-seal uses src/ layout; add src/ explicitly for pre-build check
+          sys.path.insert(0, str(Path.cwd() / "src"))
+          tag = os.environ["TAG_NAME"]
+          if not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
+              raise SystemExit(f"Refusing non-stable tag: {tag!r}")
+          expected_version = tag[1:]
+
+          subprocess.run(["git", "fetch", "origin", "main"], check=True)
+          head_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          tag_sha = subprocess.check_output(["git", "rev-list", "-n", "1", tag], text=True).strip()
+          if head_sha != tag_sha:
+              raise SystemExit(f"HEAD ({head_sha}) != tag {tag} ({tag_sha})")
+
+          anc = subprocess.run(["git", "merge-base", "--is-ancestor", tag_sha, "origin/main"])
+          if anc.returncode != 0:
+              raise SystemExit(f"Tag {tag} ({tag_sha}) is not an ancestor of origin/main")
+
+          pyproject = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
+          proj_ver = pyproject["project"]["version"]
+          if proj_ver != expected_version:
+              raise SystemExit(f"pyproject.toml version {proj_ver!r} != tag {expected_version!r}")
+
+          import fluid_seal
+          if fluid_seal.__version__ != expected_version:
+              raise SystemExit(f"__version__ {fluid_seal.__version__!r} != tag {expected_version!r}")
+          print(f"Verified stable release tag={tag} sha={tag_sha} version={expected_version}")
+
+      - name: Build sdist and wheel
+        run: |
+          python -m pip install --upgrade pip build twine
+          python -m build
+          twine check dist/*
+
+      - name: Verify built wheel in isolated zero-dep venv outside workspace
+        shell: python
+        env:
+          EXPECTED_VERSION: ${{ github.event.release.tag_name }}
+        run: |
+          import json, os, pathlib, subprocess, tempfile, venv
+
+          expected_ver = os.environ["EXPECTED_VERSION"].lstrip("v")
+          repo = pathlib.Path.cwd()
+          wheels = sorted((repo / "dist").glob("*.whl"))
+          if len(wheels) != 1:
+              raise SystemExit(f"Expected 1 wheel, found {wheels}")
+
+          with tempfile.TemporaryDirectory() as td:
+              td_path = pathlib.Path(td)
+              vdir = td_path / "clean-venv"
+              venv.create(vdir, with_pip=True)
+              vpy = vdir / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+              vcli = vdir / ("Scripts/fluid-seal.exe" if os.name == "nt" else "bin/fluid-seal")
+              env = {k: v for k, v in os.environ.items() if k.upper() != "PYTHONPATH"}
+              env["FLUID_SEAL_TEST_INSTALLED"] = "1"
+
+              subprocess.run(
+                  [str(vpy), "-m", "pip", "install", "--no-deps", str(wheels[0])],
+                  check=True,
+                  env=env,
+                  cwd=td,
+              )
+              probe = (
+                  "import importlib.metadata, pathlib, fluid_seal\n"
+                  f"if fluid_seal.__version__ != {expected_ver!r}: raise SystemExit('version mismatch')\n"
+                  f"if importlib.metadata.version('fluid-seal') != {expected_ver!r}: raise SystemExit('metadata version mismatch')\n"
+                  f"if not pathlib.Path(fluid_seal.__file__).resolve().is_relative_to(pathlib.Path({str(vdir)!r}).resolve()): raise SystemExit('imported outside venv')\n"
+                  "print('WHEEL VERIFIED:', fluid_seal.__version__, fluid_seal.__file__)\n"
+              )
+              subprocess.run([str(vpy), "-B", "-O", "-c", probe], check=True, env=env, cwd=td)
+
+              # Verify CLI commands work completely outside repo checkout
+              ver_out = subprocess.check_output([str(vcli), "--version"], text=True, env=env, cwd=td).strip()
+              if ver_out != f"fluid-seal {expected_ver}":
+                  raise SystemExit(f"CLI version mismatch: {ver_out!r}")
+              tcb_out = subprocess.check_output([str(vcli), "tcb-hash"], text=True, env=env, cwd=td).strip()
+              if len(tcb_out) != 64:
+                  raise SystemExit(f"Invalid tcb-hash: {tcb_out!r}")
+              demo_out = subprocess.check_output([str(vcli), "demo", "--json"], text=True, env=env, cwd=td)
+              if json.loads(demo_out)["verdict"] != "PASS":
+                  raise SystemExit("Installed fluid-seal demo failed")
+
+              # Run full repository test suite against the installed wheel
+              subprocess.run(
+                  [str(vpy), "-B", "-W", "error::ResourceWarning", "-m", "unittest", "discover", "-s", str(repo / "tests"), "-v"],
+                  check=True,
+                  env=env,
+                  cwd=td,
+              )
+
       - uses: actions/upload-artifact@v4
         with:
           name: python-package-distributions
           path: dist/
 
   publish:
+    if: ${{ !github.event.release.draft && !github.event.release.prerelease }}
     needs: [build]
     runs-on: ubuntu-latest
     environment:
